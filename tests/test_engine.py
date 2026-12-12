@@ -75,6 +75,60 @@ class Numeric(unittest.TestCase):
     def test_empty_update(self):
         with self.assertRaises(ValueError):update(TrainState(),[])
 
+class Equivalence(unittest.TestCase):
+    """Optimized learner must match the direct-training reference exactly.
+
+    The tolerance is 1e-10 rather than bit equality so the check survives
+    unrelated interpreter differences; on this build the observed difference is
+    zero for every field.
+    """
+    def _batches(self,length,version=0):
+        p=Policy(version);out=[]
+        for i in range(8):
+            a=Actor(i)
+            for _ in range(4):out.append(a.sample(p,length))
+        return out
+
+    def _compare(self,state,fragments):
+        from benchmarks import reference
+        a,ra=update(state,fragments);b,rb=reference.update(state,fragments)
+        worst=0.0
+        for u,v in zip(a.policy.theta,b.policy.theta):worst=max(worst,abs(u-v))
+        for u,v in zip(a.momentum,b.momentum):worst=max(worst,abs(u-v))
+        self.assertEqual(len(ra),len(rb))
+        for x,y in zip(ra,rb):
+            self.assertEqual(x.count,y.count)
+            worst=max(worst,abs(x.loss-y.loss))
+            for u,v in zip(x.gradient,y.gradient):worst=max(worst,abs(u-v))
+            for u,v in zip(x.targets,y.targets):worst=max(worst,abs(u-v))
+            for u,v in zip(x.advantages,y.advantages):worst=max(worst,abs(u-v))
+        self.assertLessEqual(worst,1e-10)
+
+    def test_zero_lag_lengths(self):
+        for length in (1,8,64):
+            self._compare(TrainState(),self._batches(length))
+
+    def test_high_lag_lengths(self):
+        shifted=tuple(v+0.8 for v in Policy().theta)
+        state=TrainState(Policy(8,shifted))
+        for length in (1,8,64):
+            self._compare(state,self._batches(length,8))
+
+    def test_entry_state_and_lengths_respected(self):
+        # The optimized pass still starts from the fragment's pinned entry
+        # hidden state and ends at its own last row; it does not splice
+        # fragments or borrow a later fragment's rows.
+        from arl.fragments import Fragment, Transition
+        from arl.learner import trace
+        rows=(Transition(1.0,1,0.5,-1.0,False,False,-0.7),
+              Transition(-1.0,0,-0.25,1.0,False,True,-0.7))
+        fragment=Fragment(0,0,4,0,0.35,rows)
+        hs,_,logps,values,_=trace(Policy(),fragment)
+        self.assertEqual(len(hs),2)
+        self.assertEqual(len(logps),2)
+        self.assertNotEqual(hs[0],fragment.hidden)
+        self.assertEqual(evaluate(Policy(),fragment).count,2)
+
 class Processes(unittest.TestCase):
     def test_end_to_end(self):
         a=run();b=run()
@@ -85,3 +139,4 @@ class Processes(unittest.TestCase):
         self.assertTrue(any(r['version']-min(r['behavior_versions'])>1 for r in a['reports']))
 
 if __name__=='__main__':unittest.main()
+

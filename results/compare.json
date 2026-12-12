@@ -1,0 +1,273 @@
+{
+  "generated_utc": "2026-12-12T06:39:30+00:00",
+  "machine": "aarch64",
+  "processor_count": 10,
+  "environment": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "python": "3.11.2",
+  "seed": 23,
+  "actors": 32,
+  "fragments_per_actor": 16,
+  "rounds_per_cell": 5,
+  "tolerance": 1e-10,
+  "timed_scope": "correction, loop replay, backward, update",
+  "excluded_scope": "input construction, interpreter baseline",
+  "environment_horizon": 13,
+  "note": "length cap 64 is a sampling request cap; horizon 13 bounds actual delivered length",
+  "cells": [
+    {
+      "regime": "zero-lag",
+      "length_cap": 1,
+      "behavior_version": 0,
+      "target_version": 0,
+      "parameter_shift_per_version": 0.0,
+      "fragments": 512,
+      "transitions": 512,
+      "mean_delivered_length": 1.0,
+      "optimized_seconds": [
+        0.0009401710703969002,
+        0.0009634210728108883,
+        0.0009642129298299551,
+        0.0009629209525883198,
+        0.0009710048325359821
+      ],
+      "reference_seconds": [
+        0.0020741780754178762,
+        0.0020285940263420343,
+        0.0020163028966635466,
+        0.002026760019361973,
+        0.0020296359434723854
+      ],
+      "optimized_median_seconds": 0.0009634210728108883,
+      "reference_median_seconds": 0.0020285940263420343,
+      "speedup_median": 2.105615170346425,
+      "optimized_peak_bytes": 184176,
+      "reference_peak_bytes": 262504,
+      "max_abs_difference": 0.0,
+      "optimized_transitions_per_second": 531439.4862738294,
+      "reference_transitions_per_second": 252391.5546193536,
+      "optimized_fragments_per_second": 531439.4862738294,
+      "reference_fragments_per_second": 252391.5546193536,
+      "cost_breakdown_seconds": {
+        "forward": 0.00030280097520777157,
+        "evaluate_call_includes_forward": 0.0008019397168287209,
+        "fused_reverse_only": 0.0004991387416209493,
+        "aggregate": 0.00014865541431520666,
+        "measured_whole_update": 0.0013185127837849514,
+        "note": "fused_reverse_only = evaluate call time minus the separate trace call on the same fragment; sections observe the shipped functions, no re-implementation"
+      }
+    },
+    {
+      "regime": "zero-lag",
+      "length_cap": 8,
+      "behavior_version": 0,
+      "target_version": 0,
+      "parameter_shift_per_version": 0.0,
+      "fragments": 512,
+      "transitions": 3065,
+      "mean_delivered_length": 5.986328125,
+      "optimized_seconds": [
+        0.0025675129145383835,
+        0.0025642630644142628,
+        0.002562347101047635,
+        0.0025576381012797356,
+        0.0025673459749668837
+      ],
+      "reference_seconds": [
+        0.005695446161553264,
+        0.005661403993144631,
+        0.005710988072678447,
+        0.005678861867636442,
+        0.005685945972800255
+      ],
+      "optimized_median_seconds": 0.0025642630644142628,
+      "reference_median_seconds": 0.005685945972800255,
+      "speedup_median": 2.217380132213173,
+      "optimized_peak_bytes": 307424,
+      "reference_peak_bytes": 431480,
+      "max_abs_difference": 0.0,
+      "optimized_transitions_per_second": 1195275.181604707,
+      "reference_transitions_per_second": 539048.3860842116,
+      "optimized_fragments_per_second": 199667.50178845346,
+      "reference_fragments_per_second": 90046.581949467,
+      "cost_breakdown_seconds": {
+        "forward": 0.0009076178539544344,
+        "evaluate_call_includes_forward": 0.0023478781804442406,
+        "fused_reverse_only": 0.0014402603264898062,
+        "aggregate": 0.0001451258348034961,
+        "measured_whole_update": 0.003478892979079059,
+        "note": "fused_reverse_only = evaluate call time minus the separate trace call on the same fragment; sections observe the shipped functions, no re-implementation"
+      }
+    },
+    {
+      "regime": "zero-lag",
+      "length_cap": 64,
+      "behavior_version": 0,
+      "target_version": 0,
+      "parameter_shift_per_version": 0.0,
+      "fragments": 512,
+      "transitions": 5270,
+      "mean_delivered_length": 10.29296875,
+      "optimized_seconds": [
+        0.004134646849706769,
+        0.003935104003176093,
+        0.0039037279784679413,
+        0.003921394934877753,
+        0.0038849369157105684
+      ],
+      "reference_seconds": [
+        0.00890458794310689,
+        0.008855629013851285,
+        0.008860170841217041,
+        0.008792669977992773,
+        0.00883492105640471
+      ],
+      "optimized_median_seconds": 0.003921394934877753,
+      "reference_median_seconds": 0.008855629013851285,
+      "speedup_median": 2.2582854216205983,
+      "optimized_peak_bytes": 414296,
+      "reference_peak_bytes": 578296,
+      "max_abs_difference": 0.0,
+      "optimized_transitions_per_second": 1343909.523911365,
+      "reference_transitions_per_second": 595101.7134702771,
+      "optimized_fragments_per_second": 130565.78296823888,
+      "reference_fragments_per_second": 57816.33345289979,
+      "cost_breakdown_seconds": {
+        "forward": 0.001429944099592311,
+        "evaluate_call_includes_forward": 0.003626481397077441,
+        "fused_reverse_only": 0.00219653729748513,
+        "aggregate": 0.00015106042181806906,
+        "measured_whole_update": 0.0053011521231383085,
+        "note": "fused_reverse_only = evaluate call time minus the separate trace call on the same fragment; sections observe the shipped functions, no re-implementation"
+      }
+    },
+    {
+      "regime": "high-lag",
+      "length_cap": 1,
+      "behavior_version": 0,
+      "target_version": 8,
+      "parameter_shift_per_version": 0.1,
+      "fragments": 512,
+      "transitions": 512,
+      "mean_delivered_length": 1.0,
+      "optimized_seconds": [
+        0.0009973379783332348,
+        0.0010580059606581926,
+        0.0010054630693048239,
+        0.0009977549780160189,
+        0.0009991719853132963
+      ],
+      "reference_seconds": [
+        0.0022533030714839697,
+        0.002065761014819145,
+        0.002100427867844701,
+        0.00205159280449152,
+        0.002059384947642684
+      ],
+      "optimized_median_seconds": 0.0009991719853132963,
+      "reference_median_seconds": 0.002065761014819145,
+      "speedup_median": 2.0674729127552687,
+      "optimized_peak_bytes": 184176,
+      "reference_peak_bytes": 262504,
+      "max_abs_difference": 0.0,
+      "optimized_transitions_per_second": 512424.2948419529,
+      "reference_transitions_per_second": 247850.5482130153,
+      "optimized_fragments_per_second": 512424.2948419529,
+      "reference_fragments_per_second": 247850.5482130153,
+      "cost_breakdown_seconds": {
+        "forward": 0.00031006163252251487,
+        "evaluate_call_includes_forward": 0.0008162553089537791,
+        "fused_reverse_only": 0.0005061936764312642,
+        "aggregate": 0.00014882242040974752,
+        "measured_whole_update": 0.0013413224036672286,
+        "note": "fused_reverse_only = evaluate call time minus the separate trace call on the same fragment; sections observe the shipped functions, no re-implementation"
+      }
+    },
+    {
+      "regime": "high-lag",
+      "length_cap": 8,
+      "behavior_version": 0,
+      "target_version": 8,
+      "parameter_shift_per_version": 0.1,
+      "fragments": 512,
+      "transitions": 3065,
+      "mean_delivered_length": 5.986328125,
+      "optimized_seconds": [
+        0.00265109702013433,
+        0.002681388985365629,
+        0.0026677639689296484,
+        0.002692139009013772,
+        0.002691056113690138
+      ],
+      "reference_seconds": [
+        0.005911072017624974,
+        0.005815280135720968,
+        0.005792778916656971,
+        0.005833405070006847,
+        0.005824322113767266
+      ],
+      "optimized_median_seconds": 0.002681388985365629,
+      "reference_median_seconds": 0.005824322113767266,
+      "speedup_median": 2.1721287532525135,
+      "optimized_peak_bytes": 307424,
+      "reference_peak_bytes": 431600,
+      "max_abs_difference": 0.0,
+      "optimized_transitions_per_second": 1143064.2912043075,
+      "reference_transitions_per_second": 526241.4990330108,
+      "optimized_fragments_per_second": 190945.81308208985,
+      "reference_fragments_per_second": 87907.22593960898,
+      "cost_breakdown_seconds": {
+        "forward": 0.0009511918095605714,
+        "evaluate_call_includes_forward": 0.0024756117989974363,
+        "fused_reverse_only": 0.0015244199894368649,
+        "aggregate": 0.0001673159921275718,
+        "measured_whole_update": 0.003681804851761886,
+        "note": "fused_reverse_only = evaluate call time minus the separate trace call on the same fragment; sections observe the shipped functions, no re-implementation"
+      }
+    },
+    {
+      "regime": "high-lag",
+      "length_cap": 64,
+      "behavior_version": 0,
+      "target_version": 8,
+      "parameter_shift_per_version": 0.1,
+      "fragments": 512,
+      "transitions": 5270,
+      "mean_delivered_length": 10.29296875,
+      "optimized_seconds": [
+        0.004065270069986582,
+        0.00403152103535831,
+        0.004031853983178735,
+        0.004060687962919474,
+        0.004095936892554164
+      ],
+      "reference_seconds": [
+        0.008938045939430594,
+        0.008928213035687804,
+        0.008922878885641694,
+        0.009031296009197831,
+        0.009041921002790332
+      ],
+      "optimized_median_seconds": 0.004060687962919474,
+      "reference_median_seconds": 0.008938045939430594,
+      "speedup_median": 2.2011161707201197,
+      "optimized_peak_bytes": 414296,
+      "reference_peak_bytes": 578416,
+      "max_abs_difference": 0.0,
+      "optimized_transitions_per_second": 1297809.6441104228,
+      "reference_transitions_per_second": 589614.3335705131,
+      "optimized_fragments_per_second": 126087.00906727447,
+      "reference_fragments_per_second": 57283.21419129083,
+      "cost_breakdown_seconds": {
+        "forward": 0.001451226616544383,
+        "evaluate_call_includes_forward": 0.0037275961533721003,
+        "fused_reverse_only": 0.0022763695368277176,
+        "aggregate": 0.00016078658934150423,
+        "measured_whole_update": 0.005432248049016509,
+        "note": "fused_reverse_only = evaluate call time minus the separate trace call on the same fragment; sections observe the shipped functions, no re-implementation"
+      }
+    }
+  ],
+  "all_max_abs_difference_ok": true,
+  "all_medians_below_reference": true,
+  "all_peaks_below_reference": true
+}

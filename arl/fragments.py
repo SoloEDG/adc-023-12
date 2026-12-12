@@ -43,11 +43,25 @@ class Fragment:
 
 
 def replay(policy, fragment):
+    """One recurrent forward pass; previous states are the shifted state trace.
+
+    Kept as the public inspection path (tests and callers). The training core
+    lives in :func:`arl.learner.trace`, which performs the same single pass.
+    """
     h = fragment.hidden
-    states, previous, probabilities, values = [], [], [], []
+    wx, wh, b, wp, bp, wv, bv = policy.theta
+    tanh = math.tanh
+    exp = math.exp
+    log1p = math.log1p
+    states, probabilities, values = [], [], []
     for row in fragment.rows:
-        previous.append(h)
-        h, logp, v = policy.logp(row.observation, h, row.action)
-        states.append(h); probabilities.append(logp); values.append(v)
-    bootstrap = policy.forward(fragment.rows[-1].next_observation, h)[2]
-    return tuple(states), tuple(previous), tuple(probabilities), tuple(values), bootstrap
+        h = tanh(wx * row.observation + wh * h + b)
+        z = wp * h + bp
+        p = 1 / (1 + exp(-z)) if z >= 0 else exp(z) / (1 + exp(z))
+        probabilities.append(-max(z, 0) - log1p(exp(-abs(z))) + row.action * z)
+        states.append(h)
+        values.append(wv * h + bv)
+    last = fragment.rows[-1]
+    bootstrap = wv * tanh(wx * last.next_observation + wh * h + b) + bv
+    return (tuple(states), (fragment.hidden,) + tuple(states[:-1]),
+            tuple(probabilities), tuple(values), bootstrap)
